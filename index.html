@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alvarenga Ribeiro Advocacia · Prévia do novo site</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Alvarenga Ribeiro Advocacia — advocacia preventiva para empresas, famílias e patrimônios. Empresarial, tributário, trabalhista, compliance, LGPD, sucessório, civil e penal. Arujá – SP.">
+<meta name="theme-color" content="#101315">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Alta: a fonte que o escritório já usa na marca */
+@font-face{font-family:'Alta';src:url(fontes/Alta_regular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Alta';src:url(fontes/Alta_light.woff) format('woff');font-weight:300;font-display:swap}
+@font-face{font-family:'Alta Caption';src:url(fontes/Alta_caption.woff) format('woff');font-display:swap}
+:root{
+  /* Cores tiradas da marca atual: preto, grafite e o dourado do botão */
+  --noite:#101315;
+  --grafite:#181C1F;
+  --grafite-2:#22282D;
+  --ouro:#B89B5E;
+  --ouro-claro:#D9C292;
+  --ouro-escuro:#8E7543;
+  --marfim:#F3EFE7;
+  --papel:#EAE4D8;
+  --nevoa:#A7A49D;
+  --tinta:#14181B;
+  --tinta-2:#5B5D5E;
+  --linha:rgba(243,239,231,.11);
+  --linha-escura:rgba(20,24,27,.13);
+  --titulo:'Alta',Georgia,serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:80px}
+body{font-family:var(--sans);background:var(--noite);color:var(--marfim);-webkit-font-smoothing:antialiased;line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1220px,100% - 48px);margin:0 auto}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;letter-spacing:.01em;line-height:1.08}
+em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0;color:var(--ouro-claro)}
+.olho{display:inline-flex;align-items:center;gap:14px;font-size:11.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--ouro)}
+.olho::before{content:"";width:34px;height:1px;background:currentColor}
+.titulo{font-size:clamp(34px,4.6vw,62px);margin:20px 0 22px;text-transform:uppercase}
+.titulo em{text-transform:none;font-size:1.12em}
+.sub{font-size:clamp(16px,1.35vw,18.5px);color:var(--nevoa);max-width:580px}
+.claro{background:var(--marfim);color:var(--tinta)}
+.claro .sub{color:var(--tinta-2)}
+.claro em{color:var(--ouro-escuro)}
+.claro .olho{color:var(--ouro-escuro)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.04em;padding:16px 26px;transition:transform .25s,background .25s,border-color .25s,color .25s;border:1px solid transparent;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-ouro{background:var(--ouro);color:#15120B}
+.btn-ouro:hover{background:var(--ouro-claro)}
+.btn-linha{border-color:rgba(243,239,231,.3);color:var(--marfim)}
+.btn-linha:hover{border-color:var(--ouro);color:var(--ouro-claro)}
+.btn-escuro{background:var(--tinta);color:var(--marfim)}
+.btn-escuro:hover{background:var(--grafite-2)}
+
+/* ---------- Faixa de prévia ---------- */
+.previa{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:rgba(16,19,21,.92);border:1px solid var(--ouro-escuro);color:var(--ouro-claro);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;backdrop-filter:blur(8px);pointer-events:none;white-space:nowrap}
+
+/* ---------- Topo ---------- */
+.topo{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,box-shadow .35s}
+.topo.cheio{background:rgba(16,19,21,.86);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 1px 0 var(--linha)}
+.topo-linha{display:flex;align-items:center;gap:32px;height:84px;transition:height .35s}
+.topo.cheio .topo-linha{height:70px}
+.marca img{height:30px;width:auto}
+.menu{display:flex;gap:30px;margin-left:auto;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--nevoa)}
+.menu a{position:relative;padding:6px 0;transition:color .2s}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--ouro);transition:right .3s}
+.menu a:hover{color:var(--marfim)}
+.menu a:hover::after{right:0}
+.topo .btn{padding:12px 18px;font-size:13px}
+.hamb{display:none;width:44px;height:44px;border:1px solid var(--linha);place-items:center;margin-left:auto}
+.hamb span,.hamb span::before,.hamb span::after{display:block;width:18px;height:1.5px;background:var(--marfim);position:relative;transition:transform .3s,background .3s}
+.hamb span::before,.hamb span::after{content:"";position:absolute;left:0}
+.hamb span::before{top:-6px}.hamb span::after{top:6px}
+body.menu-aberto .hamb span{background:transparent}
+body.menu-aberto .hamb span::before{transform:translateY(6px) rotate(45deg)}
+body.menu-aberto .hamb span::after{transform:translateY(-6px) rotate(-45deg)}
+.gaveta{position:fixed;inset:0;z-index:45;background:var(--noite);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 32px;opacity:0;pointer-events:none;transition:opacity .35s}
+.gaveta a{font-family:var(--titulo);font-size:32px;text-transform:uppercase;padding:8px 0;border-bottom:1px solid var(--linha)}
+body.menu-aberto .gaveta{opacity:1;pointer-events:auto}
+
+/* ---------- Abertura ---------- */
+.abertura{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:130px 0 90px;isolation:isolate}
+.abertura::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/martelo.webp) center/cover no-repeat;opacity:.16;filter:grayscale(1) contrast(1.1);transform:scale(calc(1.06 + var(--s,0) * .08))}
+.abertura::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 70% at 78% 45%,rgba(184,155,94,.13),transparent 70%),
+  linear-gradient(90deg,var(--noite) 18%,rgba(16,19,21,.72) 55%,rgba(16,19,21,.9)),
+  linear-gradient(180deg,transparent 70%,var(--noite))}
+.ab-grade{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.abertura h1{font-size:clamp(44px,6.6vw,98px);text-transform:uppercase;line-height:.98;margin:26px 0 28px}
+.abertura h1 em{display:block;text-transform:none;font-size:1.08em;line-height:1}
+.abertura .sub{font-size:clamp(17px,1.5vw,20px);max-width:540px}
+.ab-acoes{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.monograma{position:relative;justify-self:center;width:min(440px,100%);aspect-ratio:200/159;transform:translateY(calc(var(--s,0) * -60px))}
+.monograma svg{width:100%;height:100%;overflow:visible}
+.monograma .traco{fill:none;stroke:var(--ouro);stroke-width:.55;stroke-dasharray:1;stroke-dashoffset:1;animation:desenha 3.2s cubic-bezier(.65,0,.35,1) .3s forwards}
+.monograma .cheio{fill:url(#ouroGrad);opacity:0;animation:aparece 1.6s ease 2.6s forwards}
+.monograma::after{content:"";position:absolute;left:-8%;right:-8%;bottom:-14%;height:1px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);opacity:.6}
+#gl-ar{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;position:absolute;left:-22%;right:-22%;top:-26%;bottom:-26%;width:144%;height:152%;display:block;cursor:grab;touch-action:pan-y;outline:none;opacity:0;transition:opacity 1.2s}
+#gl-ar.segurando{cursor:grabbing}
+.tem3d #gl-ar{opacity:1}
+.tem3d .monograma svg{opacity:0;transition:opacity .6s}
+.tem3d .monograma::after{display:none}
+.dica-3d{position:absolute;left:50%;bottom:-24%;transform:translateX(-50%);display:none;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--nevoa);white-space:nowrap;pointer-events:none;transition:opacity .8s}
+.dica-3d svg{width:18px;height:18px;stroke:var(--ouro);fill:none;stroke-width:1.5;animation:balanca 2.4s ease-in-out infinite}
+.tem3d .dica-3d{display:flex}
+.dica-3d.some{opacity:0}
+@keyframes balanca{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+
+/* ---------- Profundidade: cartões inclinam com o mouse ---------- */
+[data-tilt].rv.on,[data-tilt]{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .9s,background .3s;transform-style:preserve-3d;will-change:transform}
+[data-tilt].mexendo{transition:transform .08s linear}
+[data-tilt]::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(217,194,146,.16),transparent 45%)}
+[data-tilt].mexendo::after{opacity:1}
+.cartao>*,.tema>*{transform:translateZ(28px)}
+.pessoa figure{transform-style:preserve-3d}
+@keyframes desenha{to{stroke-dashoffset:0}}
+@keyframes aparece{to{opacity:.95}}
+.ab-rodape{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--nevoa)}
+.ab-rodape .rolar{display:flex;align-items:center;gap:12px}
+.ab-rodape .rolar::after{content:"";width:1px;height:38px;background:linear-gradient(var(--ouro),transparent);animation:pinga 2s ease-in-out infinite}
+@keyframes pinga{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* ---------- Números ---------- */
+.numeros{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);background:var(--grafite)}
+.numeros .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.num{padding:38px 28px;border-left:1px solid var(--linha)}
+.num:first-child{border-left:0;padding-left:0}
+.num b{display:block;font-family:var(--titulo);font-weight:400;font-size:clamp(34px,3.4vw,48px);color:var(--ouro-claro);line-height:1}
+.num span{display:block;margin-top:10px;font-size:13.5px;color:var(--nevoa)}
+
+/* ---------- Conceito ---------- */
+.conceito{padding:140px 0 120px;position:relative}
+.conceito-topo{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:80px}
+.frase{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,38px);line-height:1.25;color:var(--tinta);border-left:2px solid var(--ouro);padding-left:28px}
+.metodo{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha-escura)}
+.passo{padding:44px 36px 10px 0;position:relative}
+.passo+.passo{padding-left:36px;border-left:1px solid var(--linha-escura)}
+.passo i{font-style:normal;font-family:var(--titulo);font-size:15px;letter-spacing:.2em;color:var(--ouro-escuro)}
+.passo h3{font-size:30px;text-transform:uppercase;margin:18px 0 14px}
+.passo p{color:var(--tinta-2);font-size:15.5px}
+.passo .quando{display:inline-block;margin-top:20px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta);border-bottom:1px solid var(--ouro);padding-bottom:4px}
+
+/* ---------- Frentes ---------- */
+.frentes{padding:130px 0;background:var(--noite)}
+.frentes-topo{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px}
+.cartoes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha)}
+.cartao{background:var(--noite);padding:38px 30px 34px;min-height:440px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:background .4s}
+.cartao::before{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--ouro);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.cartao:hover{background:var(--grafite)}
+.cartao:hover::before{transform:scaleX(1)}
+.cartao .ic{width:46px;height:46px;color:var(--ouro);margin-bottom:34px}
+.cartao .ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.2}
+.cartao h3{font-size:25px;text-transform:uppercase;margin-bottom:6px}
+.cartao .para{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ouro-claro);margin-bottom:18px}
+.cartao p{font-size:14.5px;color:var(--nevoa);margin-bottom:22px}
+.cartao ul{list-style:none;margin-top:auto;border-top:1px solid var(--linha);padding-top:16px}
+.cartao li{font-size:13.5px;padding:7px 0;display:flex;gap:10px;align-items:baseline;color:var(--marfim)}
+.cartao li::before{content:"";width:5px;height:5px;background:var(--ouro);transform:rotate(45deg) translateY(-2px);flex:none}
+
+/* ---------- Mapa de prevenção (interativo) ---------- */
+.mapa{padding:130px 0;background:var(--grafite);position:relative;overflow:hidden}
+.mapa::after{content:"";position:absolute;right:-120px;top:60px;width:520px;height:420px;background:url(img/monograma.svg) center/contain no-repeat;opacity:.025;pointer-events:none}
+.mapa-grade{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.abas{display:flex;flex-direction:column;gap:10px;margin-top:40px}
+.aba{display:flex;align-items:center;gap:16px;text-align:left;padding:18px 20px;border:1px solid var(--linha);transition:border-color .25s,background .25s}
+.aba b{font-family:var(--titulo);font-weight:400;font-size:19px;text-transform:uppercase;letter-spacing:.03em;display:block}
+.aba small{display:block;color:var(--nevoa);font-size:13px}
+.aba .n{font-family:var(--titulo);color:var(--ouro);font-size:14px;letter-spacing:.15em;width:26px}
+.aba:hover{border-color:rgba(184,155,94,.5)}
+.aba[aria-selected="true"]{border-color:var(--ouro);background:rgba(184,155,94,.07)}
+.painel{background:var(--noite);border:1px solid var(--linha);padding:40px 40px 34px}
+.painel h3{font-size:24px;text-transform:uppercase;margin-bottom:6px}
+.painel>p{color:var(--nevoa);font-size:14.5px;margin-bottom:26px}
+.perg{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 0;border-top:1px solid var(--linha)}
+.perg span{font-size:15px}
+.sn{display:flex;flex:none;border:1px solid var(--linha)}
+.sn button{padding:7px 14px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--nevoa);transition:background .2s,color .2s}
+.sn button[aria-pressed="true"].sim{background:var(--marfim);color:var(--tinta)}
+.sn button[aria-pressed="true"].nao{background:var(--ouro);color:#15120B}
+.resultado{margin-top:26px;padding:24px 26px;border:1px solid var(--linha);display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;transition:border-color .3s}
+.resultado.ativo{border-color:var(--ouro)}
+.medidor{width:74px;height:74px;position:relative}
+.medidor svg{width:100%;height:100%;transform:rotate(-90deg)}
+.medidor circle{fill:none;stroke-width:5}
+.medidor .fundo{stroke:var(--linha)}
+.medidor .barra{stroke:var(--ouro);stroke-linecap:butt;transition:stroke-dashoffset .6s cubic-bezier(.65,0,.35,1)}
+.medidor b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--titulo);font-weight:400;font-size:24px}
+.resultado h4{font-family:var(--titulo);font-weight:400;font-size:18px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.resultado p{font-size:14px;color:var(--nevoa)}
+.resultado a{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro-claro);border-bottom:1px solid var(--ouro)}
+.aviso{margin-top:18px;font-size:12px;color:#7D7B76}
+
+/* ---------- Escritório ---------- */
+.escritorio{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.esc-foto{background:url(img/escritorio.webp) center/cover;position:relative;filter:grayscale(.35)}
+.esc-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,var(--marfim))}
+.esc-foto .selo{position:absolute;left:44px;bottom:44px;background:var(--noite);color:var(--marfim);padding:26px 30px;max-width:300px;z-index:1}
+.selo b{display:block;font-family:var(--titulo);font-weight:400;font-size:46px;line-height:1;color:var(--ouro-claro)}
+.selo span{font-size:13.5px;color:var(--nevoa)}
+.esc-texto{padding:120px min(8vw,110px) 110px 70px}
+.esc-texto p{color:var(--tinta-2);margin-bottom:18px;font-size:16px;max-width:540px}
+.valores{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;padding-top:30px;border-top:1px solid var(--linha-escura)}
+.valores b{display:block;font-family:var(--titulo);font-weight:400;font-size:17px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.valores span{font-size:13.5px;color:var(--tinta-2);line-height:1.5;display:block}
+
+/* ---------- Equipe ---------- */
+.equipe{padding:130px 0;background:var(--marfim);color:var(--tinta);border-top:1px solid var(--linha-escura)}
+.equipe-grade{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:28px;margin-top:60px}
+.pessoa figure{position:relative;overflow:hidden;background:#cfcac0;aspect-ratio:1/1.08}
+.pessoa img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform .8s}
+.pessoa:hover img{filter:grayscale(.15);transform:scale(1.04)}
+.pessoa figcaption{padding:22px 0 0}
+.pessoa h3{font-size:24px;text-transform:uppercase}
+.pessoa .cargo{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ouro-escuro)}
+.pessoa .oab{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;letter-spacing:.16em;border:1px solid var(--linha-escura);padding:5px 10px}
+.pessoa.destaque figure{aspect-ratio:1/1.08}
+
+/* ---------- Conteúdo ---------- */
+.conteudo{padding:130px 0;background:var(--noite)}
+.cont-topo{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha)}
+.tema{position:relative;background:var(--noite);padding:34px 30px;display:flex;flex-direction:column;gap:14px;min-height:230px;transition:background .3s}
+.tema:hover{background:var(--grafite)}
+.tema .tag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--noite);background:var(--ouro);padding:4px 9px}
+.tema h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:25px;line-height:1.2}
+.tema .ler{margin-top:auto;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--nevoa);display:flex;align-items:center;gap:10px;transition:color .2s}
+.tema:hover .ler{color:var(--ouro-claro)}
+
+/* ---------- Contato ---------- */
+.contato{padding:130px 0 110px;background:var(--grafite)}
+.contato-grade{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.canais{margin-top:40px;display:grid;gap:0}
+.canal{display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-top:1px solid var(--linha)}
+.canal svg{width:22px;height:22px;stroke:var(--ouro);fill:none;stroke-width:1.4;flex:none;margin-top:3px}
+.canal small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--nevoa)}
+.canal b{font-weight:600;font-size:16px}
+.canal a:hover b{color:var(--ouro-claro)}
+form{background:var(--noite);border:1px solid var(--linha);padding:40px}
+form h3{font-size:24px;text-transform:uppercase;margin-bottom:6px}
+form>p{font-size:14px;color:var(--nevoa);margin-bottom:24px}
+.campo{margin-bottom:16px}
+.campo label{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--nevoa);margin-bottom:8px}
+.campo input,.campo select,.campo textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(243,239,231,.2);color:var(--marfim);font:inherit;font-size:15.5px;padding:10px 0;outline:none;transition:border-color .2s}
+.campo select option{background:var(--noite)}
+.campo textarea{resize:vertical;min-height:90px}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--ouro)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .btn{margin-top:12px;width:100%;justify-content:center}
+.mapa-local{margin-top:28px;border:1px solid var(--linha);filter:grayscale(1) invert(.9) contrast(.9);height:220px}
+.mapa-local iframe{width:100%;height:100%;border:0}
+
+/* ---------- Rodapé ---------- */
+.rodape{background:var(--noite);padding:70px 0 90px;border-top:1px solid var(--linha);font-size:13.5px;color:var(--nevoa)}
+.rod-grade{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;align-items:start}
+.rodape img{height:34px;width:auto;margin-bottom:22px}
+.rodape h4{font-family:var(--titulo);font-weight:400;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--marfim);margin-bottom:14px}
+.rodape li{list-style:none;padding:4px 0}
+.rodape a:hover{color:var(--ouro-claro)}
+.rod-base{margin-top:50px;padding-top:24px;border-top:1px solid var(--linha);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+
+/* ---------- WhatsApp flutuante ---------- */
+.zap{position:fixed;right:22px;bottom:22px;z-index:55;width:56px;height:56px;border-radius:50%;background:var(--ouro);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s,background .25s}
+.zap:hover{transform:scale(1.07);background:var(--ouro-claro)}
+.zap svg{width:26px;height:26px;fill:#15120B}
+
+/* ---------- Revelar ao rolar ---------- */
+.rv{opacity:0;transform:perspective(1000px) translateY(34px) rotateX(9deg);transform-origin:50% 100%;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .monograma .traco{stroke-dashoffset:0}.monograma .cheio{opacity:.95}
+}
+
+/* ---------- Telas menores ---------- */
+@media (max-width:1080px){
+  .menu,.topo .btn{display:none}
+  .hamb{display:grid}
+  .cartoes{grid-template-columns:repeat(2,1fr)}
+  .cartao{min-height:0}
+  .mapa-grade,.contato-grade{grid-template-columns:1fr;gap:50px}
+  .escritorio{grid-template-columns:1fr}
+  .esc-foto{min-height:380px}
+  .esc-foto::after{background:linear-gradient(180deg,transparent 60%,var(--marfim))}
+  .esc-texto{padding:70px 24px 100px}
+}
+@media (max-width:820px){
+  .ab-grade{grid-template-columns:1fr}
+  .monograma{order:-1;width:230px;justify-self:center;margin:10px 0 40px}
+  .dica-3d{bottom:-30%}
+  .monograma::after{display:none}
+  .ab-rodape{display:none}
+  .numeros .wrap{grid-template-columns:1fr 1fr}
+  .num{padding:26px 18px}
+  .num:nth-child(3){border-left:0;padding-left:0}
+  .num:nth-child(n+3){border-top:1px solid var(--linha)}
+  .conceito-topo,.metodo{grid-template-columns:1fr}
+  .conceito-topo{gap:30px}
+  .passo,.passo+.passo{padding:34px 0 26px;border-left:0;border-top:1px solid var(--linha-escura)}
+  .frentes-topo,.cont-topo{flex-direction:column;align-items:flex-start}
+  .cartoes,.temas,.equipe-grade{grid-template-columns:1fr}
+  .equipe-grade{gap:44px}
+  .painel,form{padding:28px 22px}
+  .perg{flex-direction:column;align-items:flex-start;gap:10px}
+  .valores,.duas,.rod-grade{grid-template-columns:1fr}
+  .conceito,.frentes,.mapa,.equipe,.conteudo,.contato{padding:90px 0}
+  .esc-foto .selo{left:24px;bottom:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="previa">Prévia · proposta de novo site</div>
+
+<!-- ======= TOPO ======= -->
+<header class="topo" id="topo">
+  <div class="wrap topo-linha">
+    <a href="#inicio" class="marca" aria-label="Alvarenga Ribeiro — início"><img src="img/assinatura-clara.svg" alt="Alvarenga Ribeiro — Advocacia, Compliance e Direito Digital"></a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#conceito">Como atuamos</a>
+      <a href="#frentes">Áreas</a>
+      <a href="#mapa">Prevenção</a>
+      <a href="#escritorio">Escritório</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-ouro" href="https://wa.me/message/IDXSWO6SI3B7I1" target="_blank" rel="noopener">Falar com o escritório</a>
+    <button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<nav class="gaveta" aria-label="Menu">
+  <a href="#conceito">Como atuamos</a>
+  <a href="#frentes">Áreas</a>
+  <a href="#mapa">Prevenção</a>
+  <a href="#escritorio">Escritório</a>
+  <a href="#equipe">Equipe</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<main>
+<!-- ======= ABERTURA ======= -->
+<section class="abertura" id="inicio">
+  <div class="wrap ab-grade">
+    <div>
+      <span class="olho rv">Advocacia · Compliance · Direito Digital</span>
+      <h1 class="rv d1">Advocacia que chega <em>antes do problema.</em></h1>
+      <p class="sub rv d2">Há mais de 15 anos em Arujá, cuidando de empresas, famílias e patrimônios com estratégia preventiva — e com firmeza quando o conflito já começou.</p>
+      <div class="ab-acoes rv d3">
+        <a class="btn btn-ouro" href="https://wa.me/message/IDXSWO6SI3B7I1" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+          Agendar uma conversa
+        </a>
+        <a class="btn btn-linha" href="#frentes">Conhecer as áreas</a>
+      </div>
+    </div>
+    <div class="monograma">
+      <canvas id="gl-ar" tabindex="0" role="img" aria-label="Monograma AR em 3D. Arraste para girar ou clique para uma volta completa."></canvas>
+      <span class="dica-3d" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg>Arraste ou clique para girar</span>
+      <svg viewBox="0 0 200 159" aria-hidden="true">
+        <defs>
+          <linearGradient id="ouroGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E6D3A6"/><stop offset=".45" stop-color="#B89B5E"/><stop offset="1" stop-color="#7E6638"/>
+          </linearGradient>
+        </defs>
+        <path class="cheio" d="M71.5961 0L0 158.703H8.56422L40.5672 87.0661H86.8768V78.4664L44.4082 78.4643L71.5569 17.6958L86.9172 36.6807L86.8347 18.8348L71.5961 0ZM140.798 85.4327C158.188 82.0308 183.295 71.5685 183.295 39.6398C183.295 4.75859 148.162 0.00123707 136.167 0.00123707H91.6242V158.702H108.41V8.5869H127.275C151.37 8.5869 165.649 14.7797 165.649 42.4438C165.649 70.7137 148.768 78.4672 121.273 78.4672L127.684 87.0656L185.643 158.702H200L140.799 85.4323L140.798 85.4327Z"/>
+        <path class="traco" pathLength="1" d="M71.5961 0L0 158.703H8.56422L40.5672 87.0661H86.8768V78.4664L44.4082 78.4643L71.5569 17.6958L86.9172 36.6807L86.8347 18.8348L71.5961 0ZM140.798 85.4327C158.188 82.0308 183.295 71.5685 183.295 39.6398C183.295 4.75859 148.162 0.00123707 136.167 0.00123707H91.6242V158.702H108.41V8.5869H127.275C151.37 8.5869 165.649 14.7797 165.649 42.4438C165.649 70.7137 148.768 78.4672 121.273 78.4672L127.684 87.0656L185.643 158.702H200L140.799 85.4323L140.798 85.4327Z"/>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap ab-rodape">
+    <span>Arujá · Alto Tietê · São Paulo</span>
+    <span class="rolar">Role</span>
+  </div>
+</section>
+
+<!-- ======= NÚMEROS ======= -->
+<div class="numeros">
+  <div class="wrap">
+    <div class="num rv"><b>15+</b><span>anos de escritório em Arujá</span></div>
+    <div class="num rv d1"><b>9</b><span>áreas do Direito, em 4 frentes</span></div>
+    <div class="num rv d2"><b>500+</b><span>conteúdos publicados sobre direitos</span></div>
+    <div class="num rv d3"><b>2</b><span>formatos: presencial e on-line</span></div>
+  </div>
+</div>
+
+<!-- ======= CONCEITO ======= -->
+<section class="conceito claro" id="conceito">
+  <div class="wrap">
+    <div class="conceito-topo">
+      <div>
+        <span class="olho rv">Como atuamos</span>
+        <h2 class="titulo rv d1">Prevenir custa menos <em>do que litigar.</em></h2>
+      </div>
+      <p class="frase rv d2">A maior parte dos processos começa num detalhe que ninguém olhou a tempo: um contrato vago, um sócio sem acordo, um dado mal guardado, uma herança sem plano.</p>
+    </div>
+    <div class="metodo">
+      <div class="passo rv">
+        <i>01</i>
+        <h3>Antecipar</h3>
+        <p>Olhamos contratos, rotinas e patrimônio para encontrar os riscos antes que eles virem notificação, multa ou processo.</p>
+        <span class="quando">Diagnóstico e orientação</span>
+      </div>
+      <div class="passo rv d1">
+        <i>02</i>
+        <h3>Estruturar</h3>
+        <p>Transformamos o que foi encontrado em documentos e práticas: acordo de sócios, políticas de LGPD, holding, planejamento sucessório.</p>
+        <span class="quando">Contratos, políticas e planejamento</span>
+      </div>
+      <div class="passo rv d2">
+        <i>03</i>
+        <h3>Defender</h3>
+        <p>Quando o conflito já existe, atuamos com firmeza em todas as instâncias — do acordo bem negociado à defesa no processo.</p>
+        <span class="quando">Contencioso e defesa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FRENTES ======= -->
+<section class="frentes" id="frentes">
+  <div class="wrap">
+    <div class="frentes-topo">
+      <div>
+        <span class="olho rv">Áreas de atuação</span>
+        <h2 class="titulo rv d1">Quatro frentes, <em>um só olhar.</em></h2>
+      </div>
+      <p class="sub rv d2">As nove áreas do escritório organizadas pelo que você precisa proteger. Muitos casos cruzam frentes — por isso elas conversam entre si.</p>
+    </div>
+    <div class="cartoes">
+      <article data-tilt class="cartao rv">
+        <div class="ic"><svg viewBox="0 0 48 48"><path d="M6 42h36M10 42V18l14-10 14 10v24M18 42V30h12v12M18 22h12"/></svg></div>
+        <h3>Empresa</h3>
+        <div class="para">para quem empreende</div>
+        <p>Da constituição da sociedade ao dia a dia com funcionários e o fisco.</p>
+        <ul><li>Direito Empresarial e Societário</li><li>Direito Tributário</li><li>Direito Trabalhista</li><li>Contratos empresariais</li></ul>
+      </article>
+      <article data-tilt class="cartao rv d1">
+        <div class="ic"><svg viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="22"/><path d="M15 20v-6a9 9 0 0 1 18 0v6M24 29v5"/></svg></div>
+        <h3>Integridade e Digital</h3>
+        <div class="para">para quem lida com dados</div>
+        <p>Conformidade, proteção de dados e resposta rápida a incidentes on-line.</p>
+        <ul><li>Compliance</li><li>LGPD e proteção de dados</li><li>Crimes cibernéticos</li><li>E-commerce e contratos eletrônicos</li></ul>
+      </article>
+      <article data-tilt class="cartao rv d2">
+        <div class="ic"><svg viewBox="0 0 48 48"><path d="M8 24 24 10l16 14M12 21v21h24V21"/><path d="M24 40c-6-4-8-7-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-2 6-8 10Z"/></svg></div>
+        <h3>Família e Patrimônio</h3>
+        <div class="para">para quem quer deixar tudo em ordem</div>
+        <p>Planejar a sucessão e proteger o que foi construído, sem desgaste para a família.</p>
+        <ul><li>Direito Sucessório e inventário</li><li>Holding familiar e patrimonial</li><li>Direito Civil e contratos</li><li>Direito do Consumidor</li></ul>
+      </article>
+      <article data-tilt class="cartao rv d3">
+        <div class="ic"><svg viewBox="0 0 48 48"><path d="M24 6v36M12 42h24M8 14h32M14 14 8 28a6 6 0 0 0 12 0l-6-14ZM34 14l-6 14a6 6 0 0 0 12 0l-6-14Z"/></svg></div>
+        <h3>Defesa</h3>
+        <div class="para">para quando o conflito chegou</div>
+        <p>Representação em todas as etapas, com acompanhamento próximo de cada passo.</p>
+        <ul><li>Direito Penal</li><li>Direito Ambiental</li><li>Contencioso cível e empresarial</li><li>Responsabilidade civil</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= MAPA DE PREVENÇÃO ======= -->
+<section class="mapa" id="mapa">
+  <div class="wrap mapa-grade">
+    <div>
+      <span class="olho rv">Mapa de prevenção</span>
+      <h2 class="titulo rv d1">Onde estão os seus <em>pontos de atenção?</em></h2>
+      <p class="sub rv d2">Responda algumas perguntas rápidas. Não pedimos nenhum dado e nada é enviado: é só um ponto de partida para a conversa.</p>
+      <div class="abas" role="tablist">
+        <button class="aba rv" role="tab" aria-selected="true" data-perfil="empresa"><span class="n">01</span><span><b>Tenho uma empresa</b><small>sócios, equipe, impostos</small></span></button>
+        <button class="aba rv d1" role="tab" aria-selected="false" data-perfil="familia"><span class="n">02</span><span><b>Família e patrimônio</b><small>imóveis, herança, bens</small></span></button>
+        <button class="aba rv d2" role="tab" aria-selected="false" data-perfil="digital"><span class="n">03</span><span><b>Dados e internet</b><small>LGPD, vendas on-line, golpes</small></span></button>
+      </div>
+    </div>
+    <div class="painel rv d1" role="tabpanel" aria-live="polite">
+      <h3 id="pTitulo">Sua empresa</h3>
+      <p id="pTexto">Marque “sim” ou “não” para cada item.</p>
+      <div id="pergs"></div>
+      <div class="resultado" id="resultado">
+        <div class="medidor">
+          <svg viewBox="0 0 80 80"><circle class="fundo" cx="40" cy="40" r="34"/><circle class="barra" id="barra" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg>
+          <b id="cont">0</b>
+        </div>
+        <div>
+          <h4 id="rTitulo">Responda para ver o resultado</h4>
+          <p id="rTexto">Cada “não” é um ponto que vale a pena olhar com calma.</p>
+          <a href="#contato" id="rLink" hidden>Conversar sobre isso</a>
+        </div>
+      </div>
+      <p class="aviso">Conteúdo informativo. Não substitui a análise do caso concreto por um advogado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ESCRITÓRIO ======= -->
+<section class="escritorio claro" id="escritorio">
+  <div class="esc-foto">
+    <div class="selo rv"><b>15+ anos</b><span>de advocacia em Arujá e região do Alto Tietê</span></div>
+  </div>
+  <div class="esc-texto">
+    <span class="olho rv">O escritório</span>
+    <h2 class="titulo rv d1">Perto de quem <em>a gente atende.</em></h2>
+    <p class="rv d2">Fundado há mais de 15 anos, o Alvarenga Ribeiro nasceu para oferecer soluções jurídicas personalizadas — feitas sob medida para cada cliente, e não a partir de um modelo pronto.</p>
+    <p class="rv d2">Acreditamos que o cliente precisa entender o próprio caso. Por isso explicamos cada etapa em linguagem clara, mantemos você informado do começo ao fim e construímos relações que duram mais do que um processo.</p>
+    <div class="valores">
+      <div class="rv"><b>Clareza</b><span>Você entende o que está acontecendo e por quê.</span></div>
+      <div class="rv d1"><b>Ética</b><span>Orientação transparente, inclusive quando a resposta é “não vale a pena”.</span></div>
+      <div class="rv d2"><b>Proximidade</b><span>Atendimento presencial em Arujá e on-line para todo o país.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= EQUIPE ======= -->
+<section class="equipe" id="equipe">
+  <div class="wrap">
+    <span class="olho rv">Equipe</span>
+    <h2 class="titulo rv d1">Quem cuida <em>do seu caso.</em></h2>
+    <div class="equipe-grade">
+      <div class="pessoa destaque rv">
+        <figure data-tilt><img src="img/marcia.webp" alt="Dra. Márcia Mirtes" loading="lazy"></figure>
+        <figcaption>
+          <h3>Dra. Márcia Mirtes</h3>
+          <div class="cargo">Advogada responsável</div>
+          <span class="oab">OAB/SP 244.190</span>
+        </figcaption>
+      </div>
+      <div class="pessoa rv d1">
+        <figure data-tilt><img src="img/yasmin.webp" alt="Yasmin Akl" loading="lazy"></figure>
+        <figcaption><h3>Yasmin Akl</h3><div class="cargo">Auxiliar jurídica</div></figcaption>
+      </div>
+      <div class="pessoa rv d2">
+        <figure data-tilt><img src="img/aline.webp" alt="Aline Santana" loading="lazy"></figure>
+        <figcaption><h3>Aline Santana</h3><div class="cargo">Assistente jurídica</div></figcaption>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CONTEÚDO ======= -->
+<section class="conteudo" id="conteudo">
+  <div class="wrap">
+    <div class="cont-topo">
+      <div>
+        <span class="olho rv">Direito em linguagem clara</span>
+        <h2 class="titulo rv d1">Informação que <em>protege.</em></h2>
+      </div>
+      <a class="btn btn-linha rv d2" href="https://www.instagram.com/advocaciaar/" target="_blank" rel="noopener">Acompanhar no Instagram · @advocaciaar</a>
+    </div>
+    <div class="temas">
+      <a data-tilt class="tema rv" href="https://www.instagram.com/advocaciaar/" target="_blank" rel="noopener"><span class="tag">LGPD</span><h3>Multa da LGPD: por que o compliance protege o caixa da empresa</h3><span class="ler">Ler no Instagram →</span></a>
+      <a data-tilt class="tema rv d1" href="https://www.instagram.com/advocaciaar/" target="_blank" rel="noopener"><span class="tag">Sócios</span><h3>Os pontos do acordo que evitam briga entre sócios</h3><span class="ler">Ler no Instagram →</span></a>
+      <a data-tilt class="tema rv d2" href="https://www.instagram.com/advocaciaar/" target="_blank" rel="noopener"><span class="tag">Tributário</span><h3>Reforma tributária: como se preparar e evitar autuações</h3><span class="ler">Ler no Instagram →</span></a>
+      <a data-tilt class="tema rv" href="https://www.instagram.com/advocaciaar/" target="_blank" rel="noopener"><span class="tag">Patrimônio</span><h3>Holding familiar ou patrimonial: qual faz sentido no seu caso?</h3><span class="ler">Ler no Instagram →</span></a>
+      <a data-tilt class="tema rv d1" href="https://www.instagram.com/advocaciaar/" target="_blank" rel="noopener"><span class="tag">Civil</span><h3>Posso perder minha casa por dívida? Entenda o bem de família</h3><span class="ler">Ler no Instagram →</span></a>
+      <a data-tilt class="tema rv d2" href="https://www.instagram.com/advocaciaar/" target="_blank" rel="noopener"><span class="tag">Trabalhista</span><h3>Horas extras no home office: o que diz a lei hoje</h3><span class="ler">Ler no Instagram →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CONTATO ======= -->
+<section class="contato" id="contato">
+  <div class="wrap contato-grade">
+    <div>
+      <span class="olho rv">Contato</span>
+      <h2 class="titulo rv d1">Vamos conversar <em>sobre o seu caso.</em></h2>
+      <p class="sub rv d2">Atendimento de segunda a sexta, das 9h às 12h e das 13h às 18h. Presencial em Arujá ou on-line.</p>
+      <div class="canais">
+        <a class="canal rv" href="https://wa.me/message/IDXSWO6SI3B7I1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5Z"/></svg><span><small>WhatsApp</small><b>Enviar mensagem</b></span></a>
+        <a class="canal rv" href="tel:+551135970891"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><span><small>Telefone</small><b>(11) 3597-0891</b></span></a>
+        <a class="canal rv" href="mailto:contato@alvarengaribeiro.adv.br"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span><small>E-mail</small><b>contato@alvarengaribeiro.adv.br</b></span></a>
+        <a class="canal rv" href="https://maps.google.com/?q=Av.+João+Manoel,+179,+Arujá+-+SP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Endereço</small><b>Av. João Manoel, 179 — Vila Flora Regina, Arujá – SP</b></span></a>
+      </div>
+      <div class="mapa-local rv"><iframe title="Mapa do escritório" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Av.%20Jo%C3%A3o%20Manoel%2C%20179%2C%20Aruj%C3%A1%20-%20SP&z=16&output=embed"></iframe></div>
+    </div>
+    <form id="form" class="rv d1">
+      <h3>Envie sua mensagem</h3>
+      <p>Respondemos em horário comercial. Seus dados são usados apenas para retornar o contato.</p>
+      <div class="duas">
+        <div class="campo"><label for="fNome">Nome</label><input id="fNome" required autocomplete="name"></div>
+        <div class="campo"><label for="fTel">Telefone</label><input id="fTel" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="campo"><label for="fArea">Assunto</label>
+        <select id="fArea">
+          <option>Empresa (societário, tributário, trabalhista)</option>
+          <option>Compliance, LGPD ou Direito Digital</option>
+          <option>Família, herança e patrimônio</option>
+          <option>Direito Civil ou do Consumidor</option>
+          <option>Direito Penal</option>
+          <option>Outro assunto</option>
+        </select>
+      </div>
+      <div class="campo"><label for="fMsg">Mensagem</label><textarea id="fMsg" placeholder="Conte em poucas linhas o que está acontecendo."></textarea></div>
+      <button class="btn btn-ouro" type="submit">Enviar por e-mail</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ======= RODAPÉ ======= -->
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rod-grade">
+      <div>
+        <img src="img/assinatura-clara.svg" alt="Alvarenga Ribeiro">
+        <p>Advocacia preventiva e contenciosa para empresas, famílias e patrimônios. Arujá – SP.</p>
+      </div>
+      <div>
+        <h4>Navegar</h4>
+        <ul><li><a href="#conceito">Como atuamos</a></li><li><a href="#frentes">Áreas de atuação</a></li><li><a href="#mapa">Mapa de prevenção</a></li><li><a href="#equipe">Equipe</a></li><li><a href="#contato">Contato</a></li></ul>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <ul><li><a href="https://www.instagram.com/advocaciaar/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/advocaciaalvarengaribeiro" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://wa.me/message/IDXSWO6SI3B7I1" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+      </div>
+    </div>
+    <div class="rod-base">
+      <span>© <span id="ano">2026</span> Alvarenga Ribeiro Advocacia · Responsável técnica: Dra. Márcia Mirtes — OAB/SP 244.190</span>
+      <span>Conteúdo de caráter informativo, conforme o Código de Ética e o Provimento 205/2021 da OAB.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="zap" href="https://wa.me/message/IDXSWO6SI3B7I1" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4a3.8 3.8 0 0 0-1.2 2.8 6.6 6.6 0 0 0 1.4 3.5 15 15 0 0 0 5.8 5.1c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4Z"/></svg>
+</a>
+
+<script>
+// Topo muda ao rolar + leve movimento na abertura
+const topo=document.getElementById('topo'), ab=document.querySelector('.abertura');
+function aoRolar(){
+  const y=scrollY; topo.classList.toggle('cheio',y>30);
+  if(y<innerHeight*1.2) ab.style.setProperty('--s',Math.min(y/innerHeight,1).toFixed(3));
+}
+addEventListener('scroll',aoRolar,{passive:true}); aoRolar();
+
+// Menu do celular
+const hamb=document.getElementById('hamb');
+hamb.onclick=()=>{const a=document.body.classList.toggle('menu-aberto');hamb.setAttribute('aria-expanded',a)};
+document.querySelectorAll('.gaveta a').forEach(a=>a.onclick=()=>{document.body.classList.remove('menu-aberto');hamb.setAttribute('aria-expanded',false)});
+
+// Revelar ao rolar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// Mapa de prevenção
+const perfis={
+  empresa:{t:'Sua empresa',frente:'Empresa',p:[
+    'Existe um acordo de sócios por escrito (saída, morte, divergências)?',
+    'Os contratos com clientes e fornecedores foram revisados por advogado?',
+    'Contratações, jornadas e horas extras estão formalizadas e em dia?',
+    'A empresa já avaliou o impacto da reforma tributária no seu regime?',
+    'O patrimônio pessoal dos sócios está separado do da empresa?']},
+  familia:{t:'Família e patrimônio',frente:'Família e Patrimônio',p:[
+    'Já existe um planejamento de como os bens serão passados aos herdeiros?',
+    'Os imóveis estão registrados e com a documentação regularizada?',
+    'A família já avaliou se uma holding faz sentido para o seu caso?',
+    'Existe testamento ou outro documento que reflita a sua vontade?',
+    'O regime de bens do casamento ou união está formalizado?']},
+  digital:{t:'Dados e internet',frente:'Integridade e Digital',p:[
+    'Você sabe quais dados pessoais de clientes a sua empresa guarda?',
+    'O site ou a loja virtual têm política de privacidade e termos de uso?',
+    'Há um plano do que fazer em caso de vazamento ou invasão?',
+    'Contratos fechados por WhatsApp ou e-mail ficam registrados e guardados?',
+    'Você sabe como agir e preservar provas se sofrer um golpe on-line?']}
+};
+let atual='empresa', resp={};
+const pergs=document.getElementById('pergs');
+function montar(){
+  const d=perfis[atual]; resp={};
+  document.getElementById('pTitulo').textContent=d.t;
+  pergs.innerHTML=d.p.map((q,i)=>`<div class="perg"><span>${q}</span><div class="sn"><button class="sim" data-i="${i}" data-v="1" aria-pressed="false">Sim</button><button class="nao" data-i="${i}" data-v="0" aria-pressed="false">Não</button></div></div>`).join('');
+  atualizar();
+}
+pergs.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  resp[b.dataset.i]=b.dataset.v;
+  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  atualizar();
+});
+function atualizar(){
+  const total=perfis[atual].p.length, feitas=Object.keys(resp).length, naos=Object.values(resp).filter(v=>v==='0').length;
+  document.getElementById('cont').textContent=naos;
+  document.getElementById('barra').style.strokeDashoffset=213.6*(1-naos/total);
+  const rT=document.getElementById('rTitulo'), rX=document.getElementById('rTexto'), rL=document.getElementById('rLink'), box=document.getElementById('resultado');
+  box.classList.toggle('ativo',feitas===total);
+  if(feitas<total){rT.textContent=feitas?`${feitas} de ${total} respondidas`:'Responda para ver o resultado';rX.textContent='Cada “não” é um ponto que vale a pena olhar com calma.';rL.hidden=true;return}
+  rL.hidden=false;
+  if(naos===0){rT.textContent='Tudo em ordem por aqui';rX.textContent='Ótimo sinal. Uma revisão periódica ajuda a manter assim — leis e situações mudam.'}
+  else if(naos<=2){rT.textContent=`${naos} ponto${naos>1?'s':''} de atenção`;rX.textContent=`Ajustes pontuais na frente ${perfis[atual].frente} costumam resolver isso de forma simples.`}
+  else{rT.textContent=`${naos} pontos de atenção`;rX.textContent=`Vale uma conversa com calma sobre a frente ${perfis[atual].frente}: é exatamente o tipo de risco que se resolve melhor antes.`}
+}
+document.querySelectorAll('.aba').forEach(a=>a.onclick=()=>{
+  document.querySelectorAll('.aba').forEach(x=>x.setAttribute('aria-selected',x===a));
+  atual=a.dataset.perfil; montar();
+});
+montar();
+
+// Formulário: abre o e-mail já preenchido (sem servidor)
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=fNome.value.trim(), t=fTel.value.trim(), a=fArea.value, m=fMsg.value.trim();
+  const corpo=`Nome: ${n}\nTelefone: ${t}\nAssunto: ${a}\n\n${m}`;
+  location.href=`mailto:contato@alvarengaribeiro.adv.br?subject=${encodeURIComponent('Contato pelo site — '+a)}&body=${encodeURIComponent(corpo)}`;
+});
+document.getElementById('ano').textContent=new Date().getFullYear();
+</script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module" src="alvarenga-3d.js"></script>
+<script>
+// Cartões que inclinam em 3D seguindo o mouse (só em telas com mouse)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelectorAll('[data-tilt]').forEach(el=>{
+    const forca = el.tagName==='FIGURE' ? 10 : 7;
+    el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      el.classList.add('mexendo');
+      el.style.setProperty('--ry',((x-.5)*forca*2).toFixed(2)+'deg');
+      el.style.setProperty('--rx',((.5-y)*forca*2).toFixed(2)+'deg');
+      el.style.setProperty('--tz','14px');
+      el.style.setProperty('--mx',(x*100)+'%'); el.style.setProperty('--my',(y*100)+'%');
+    });
+    el.addEventListener('pointerleave',()=>{el.classList.remove('mexendo');['--rx','--ry','--tz'].forEach(v=>el.style.removeProperty(v))});
+  });
+}
+</script>
+</body>
+</html>
